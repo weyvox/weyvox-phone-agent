@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.weyvox/weyvox-phone-agent",
+  "title": "Weyvox Phone Agent",
+  "description": "Real phone calls for AI agents, from your own computer, with your own number and keys.",
+  "websiteUrl": "https://weyvox.com",
+  "repository": { "url": "https://github.com/weyvox/weyvox-phone-agent", "source": "github" },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "weyvox-phone-agent",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

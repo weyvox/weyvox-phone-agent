@@ -7,7 +7,7 @@ You bring a phone number, a voice and a brain, and open a page in your browser. 
 like. The brain can be your Claude subscription or any model you have an API key for. There is no server to rent, no port to
 open and no account with us.
 
-<img src="docs/call.png" alt="A call that is going on: the transcript, and buttons to take over, stop listening and hang up. Sample data." width="800">
+<img src="https://raw.githubusercontent.com/weyvox/weyvox-phone-agent/main/docs/call.png" alt="A call that is going on: the transcript, and buttons to take over, stop listening and hang up. Sample data." width="800">
 
 ## What it does
 
@@ -27,13 +27,13 @@ open and no account with us.
 <table>
 <tr><th width="50%">The chat</th><th width="50%">The agent and its settings</th></tr>
 <tr>
-<td><img src="docs/chat.png" alt="The chat: the note about a finished call, and a new call that waits for the button. Sample data."></td>
-<td><img src="docs/agent.png" alt="The settings: phone line, voice, brain, and the agent with its name, two switches and its voice. Sample data."></td>
+<td><img src="https://raw.githubusercontent.com/weyvox/weyvox-phone-agent/main/docs/chat.png" alt="The chat: the note about a finished call, and a new call that waits for the button. Sample data."></td>
+<td><img src="https://raw.githubusercontent.com/weyvox/weyvox-phone-agent/main/docs/agent.png" alt="The settings: phone line, voice, brain, and the agent with its name, two switches and its voice. Sample data."></td>
 </tr>
 <tr><th>All calls</th><th>A finished call</th></tr>
 <tr>
-<td><img src="docs/calls.png" alt="The list of calls by day, with what each was about. Sample data."></td>
-<td><img src="docs/record.png" alt="A finished call: the note, the task and the transcript, here in French. Sample data."></td>
+<td><img src="https://raw.githubusercontent.com/weyvox/weyvox-phone-agent/main/docs/calls.png" alt="The list of calls by day, with what each was about. Sample data."></td>
+<td><img src="https://raw.githubusercontent.com/weyvox/weyvox-phone-agent/main/docs/record.png" alt="A finished call: the note, the task and the transcript, here in French. Sample data."></td>
 </tr>
 </table>
 
@@ -66,6 +66,12 @@ Security* and choose *Open Anyway*, or type `sh ` in Terminal, drag `start.sh` i
 git clone https://github.com/weyvox/weyvox-phone-agent
 cd weyvox-phone-agent
 ./start.sh
+```
+
+**With [uv](https://docs.astral.sh/uv/)**, if you have it, on any system:
+
+```sh
+uvx weyvox-phone-agent
 ```
 
 **Docker.**
@@ -250,3 +256,5 @@ licence: see [NOTICE](NOTICE). The program is provided as it is, without warrant
 Anthropic or Google.
 
 Want to help? [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- mcp-name: io.github.weyvox/weyvox-phone-agent -->

@@ -1,0 +1,60 @@
+name: Release
+
+# When a release is published on GitHub, the same version goes to PyPI and to the MCP Registry.
+# Both trust this file in this repository: there are no passwords or tokens to keep.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag, the program and server.json name the same version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/weyvox_phone_agent/__init__.py)"
+          test "$TAG" = "v$version"
+          test "$(jq -r '.version, .packages[].version' server.json | sort -u)" = "$version"
+      - run: python -m pip install uv==0.13.13
+      - run: uv build
+      - run: uv publish --trusted-publishing always
+
+  mcp-registry:
+    needs: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz
+      SHA256: d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the publisher
+        run: |
+          curl --fail --location --silent --show-error --output publisher.tar.gz "$PUBLISHER"
+          echo "$SHA256  publisher.tar.gz" | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Wait until PyPI shows the version
+        run: |
+          version="$(jq -r .version server.json)"
+          until curl --fail --silent --output /dev/null "https://pypi.org/pypi/weyvox-phone-agent/$version/json"; do sleep 10; done
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
