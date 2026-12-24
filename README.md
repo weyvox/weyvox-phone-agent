@@ -24,6 +24,19 @@ open and no account with us.
 - **Its page and its notes** come in seven languages: English, Ukrainian, French, Russian, German, Spanish and Dutch. The page
   follows the language of your browser until you choose another one.
 
+<table>
+<tr><th width="50%">The chat</th><th width="50%">The agent and its settings</th></tr>
+<tr>
+<td><img src="docs/chat.png" alt="The chat: the note about a finished call, and a new call that waits for the button. Sample data."></td>
+<td><img src="docs/agent.png" alt="The settings: phone line, voice, brain, and the agent with its name, two switches and its voice. Sample data."></td>
+</tr>
+<tr><th>All calls</th><th>A finished call</th></tr>
+<tr>
+<td><img src="docs/calls.png" alt="The list of calls by day, with what each was about. Sample data."></td>
+<td><img src="docs/record.png" alt="A finished call: the note, the task and the transcript, here in French. Sample data."></td>
+</tr>
+</table>
+
 ## What you need
 
 | For | Service | What it costs |

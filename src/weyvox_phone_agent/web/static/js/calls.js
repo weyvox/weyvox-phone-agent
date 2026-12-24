@@ -141,7 +141,7 @@ export function callPage(app, id) {
   let call = app.live?.id === id ? app.live : null
   let shown = [] // the line elements
 
-  const speaker = (item) => ({ agent: app.profile.name || t("Agent"), person: t("You") })[item.who] ?? (call.name || t("Caller"))
+  const speaker = (item) => ({ agent: app.profile.name || t("Agent"), person: t("You") })[item.who] ?? (call.name || t("Other side"))
 
   function said(index, item) {
     const next = h("li", { class: item.who }, h("div", { class: "who" }, speaker(item), h("time", null, clock(item.at))), h("p", null, item.text))

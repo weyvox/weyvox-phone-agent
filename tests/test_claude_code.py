@@ -195,8 +195,9 @@ def test_finding_the_program(tmp_path, monkeypatch):
     monkeypatch.setattr(claude_code.shutil, "which", lambda _: None)
     monkeypatch.setattr(claude_code.Path, "home", lambda: tmp_path)
     monkeypatch.setenv("APPDATA", str(tmp_path / "roaming"))
+    isfile = claude_code.os.path.isfile
     monkeypatch.setattr(
-        claude_code.os.path, "isfile", lambda place: str(place).startswith(str(tmp_path)) and Path(place).is_file()
+        claude_code.os.path, "isfile", lambda place: str(place).startswith(str(tmp_path)) and isfile(place)
     )
     assert claude_code.find() == []
     script = tmp_path / "roaming" / "npm" / "claude.cmd"
