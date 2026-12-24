@@ -1,0 +1,11 @@
+services:
+  phone-agent:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4780:4780" # this computer only
+    volumes:
+      - data:/data
+
+volumes:
+  data:

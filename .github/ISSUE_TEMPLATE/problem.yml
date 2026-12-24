@@ -1,0 +1,24 @@
+name: Something does not work
+description: Tell us what happened
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never put keys, phone numbers or transcripts of real calls here: everybody can read this page.
+        Security problems go to **Security → Report a vulnerability** instead.
+  - type: textarea
+    attributes:
+      label: What did you do, what did you expect, and what happened?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version and system
+      placeholder: 1.0.0, Windows 11, started with start.cmd
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What the program printed
+      description: Start it with --verbose. Remove numbers and names before you paste.
+      render: text

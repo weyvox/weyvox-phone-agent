@@ -1,0 +1,10 @@
+Weyvox Phone Agent
+Copyright 2026 Weyvox
+
+This product is licensed under the Apache License, Version 2.0.
+
+The name Weyvox and the butterfly logo are trademarks of Weyvox. The licence covers the code, not the name and the logo
+(section 6 of the licence): a changed version that you publish needs a name and an icon of its own.
+
+The page uses the font Manrope, Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope), under the
+SIL Open Font License 1.1: src/weyvox_phone_agent/web/static/fonts/LICENSE.txt

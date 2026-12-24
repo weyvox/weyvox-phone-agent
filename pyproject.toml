@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.32,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weyvox-phone-agent"
+dynamic = ["version"]
+description = "An open-source AI phone agent that runs on your own computer: it answers your number, makes calls and writes down what was said."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+authors = [{ name = "Weyvox" }]
+keywords = ["phone", "voice-agent", "ai-agent", "telephony", "telnyx", "sip", "mcp", "receptionist"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Telephony",
+]
+dependencies = [
+    "httpx2>=2.18,<3",
+    "keyring>=25.6,<26",
+    "mcp>=2.3,<3",
+    "pylibsrtp>=1.0,<2",
+    "starlette>=1.8,<2",
+    "uvicorn>=0.54,<1",
+    "websockets>=17,<18",
+]
+
+[project.urls]
+Homepage = "https://weyvox.com"
+Source = "https://github.com/weyvox/weyvox-phone-agent"
+Issues = "https://github.com/weyvox/weyvox-phone-agent/issues"
+
+[project.scripts]
+weyvox-phone-agent = "weyvox_phone_agent.cli:main"
+
+[dependency-groups]
+dev = ["cryptography>=48", "pytest>=9,<10", "pytest-asyncio>=1.4,<2", "ruff>=0.17,<0.18"]
+
+[tool.hatch.version]
+path = "src/weyvox_phone_agent/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weyvox_phone_agent"]
+
+[tool.uv]
+# Releases younger than two weeks are not used: a hijacked package is usually found within days.
+exclude-newer = "2026-12-09T00:00:00Z"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RET"]
+ignore = ["ASYNC109", "ASYNC110"]
+pycodestyle.max-line-length = 124
+isort.split-on-trailing-comma = false
+
+[tool.ruff.lint.per-file-ignores]
+"src/weyvox_phone_agent/brain/prompts.py" = ["E501"]
+"src/weyvox_phone_agent/countries.py" = ["E501"]
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
