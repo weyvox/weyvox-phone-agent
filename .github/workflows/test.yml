@@ -13,8 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Intel, because jobs for macOS on Apple chips are cancelled when GitHub has no free computer for them.
-        os: [ubuntu-latest, windows-latest, macos-15-intel]
+        os: [ubuntu-latest, windows-latest] # macOS has a file of its own
         python: ["3.12", "3.14"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20

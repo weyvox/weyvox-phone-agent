@@ -58,7 +58,9 @@ The computer has to be on, awake and online for the agent to answer. During a ca
 double-click `start.cmd`. If Windows warns about an unknown program, choose *More info*, then *Run anyway*.
 
 **macOS.** Download the ZIP, unpack it and double-click `start.command`. If macOS blocks it, open *System Settings → Privacy &
-Security* and choose *Open Anyway*, or type `sh ` in Terminal, drag `start.sh` into the window and press Enter.
+Security* and choose *Open Anyway*, or type `sh ` in Terminal, drag `start.sh` into the window and press Enter. We have
+tried the program on Windows and Linux, but not on a Mac yet: [tell us](https://github.com/weyvox/weyvox-phone-agent/issues) how
+it went.
 
 **Linux.**
 
